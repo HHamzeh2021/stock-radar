@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stock Radar</title>
+<meta name="description" content="Flags quality stocks the market dislikes, and businesses that are starting to accelerate.">
+<meta name="theme-color" content="#fff3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".35"/><circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/><path d="M20 20 L33 8" stroke="var(--fear)" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="25" r="3.5" fill="var(--infl)"/></svg>
+      <div>
+        <h1>Stock Radar</h1>
+        <p id="stamp" class="stamp">Loading scan…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="install" class="ghost" hidden>Install</button>
+      <button id="refresh" class="ghost" aria-label="Reload data">Reload</button>
+    </div>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Lists">
+    <button role="tab" data-view="on_sale">Quality on sale <b id="c-on_sale"></b></button>
+    <button role="tab" data-view="inflection">Inflecting <b id="c-inflection"></b></button>
+    <button role="tab" data-view="all">All <b id="c-all"></b></button>
+    <button role="tab" data-view="watch">Watchlist <b id="c-watch"></b></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p id="lede" class="lede"></p>
+  <div id="demo" class="note" hidden>These are made-up sample stocks so you can try the app. Real data appears after the first GitHub scan finishes.</div>
+
+  <form id="filters" class="filters" autocomplete="off">
+    <input id="q" type="search" placeholder="Search name or ticker" aria-label="Search">
+    <div class="seg" role="group" aria-label="Region">
+      <button type="button" data-region="all">All</button>
+      <button type="button" data-region="US">US</button>
+      <button type="button" data-region="EU">Europe</button>
+    </div>
+    <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="auto">Best match</option>
+      <option value="q">Quality</option>
+      <option value="f">Fear</option>
+      <option value="i">Inflection</option>
+      <option value="dd">Biggest drop</option>
+      <option value="new">Newly flagged</option>
+      <option value="n">Name</option>
+    </select>
+  </form>
+
+  <section id="list" class="list" aria-live="polite"></section>
+
+  <details class="how">
+    <summary>How the scores work</summary>
+    <div class="how-body">
+      <p>Every stock is ranked against the rest of the list, so a score of 80 means it beats about 80% of the others on those measures. Margins and debt are also compared within the stock's own sector, so banks aren't judged like software companies.</p>
+      <dl>
+        <dt><i class="dot q"></i>Quality</dt><dd>Return on equity, operating and gross margins, free cash flow, debt, multi-year revenue growth and how steady it is. <em>Moat</em> is the part of this that suggests pricing power: high gross margins that stay stable year after year, plus high returns on capital.</dd>
+        <dt><i class="dot f"></i>Fear</dt><dd>How far it has fallen from its 52-week high, 12-month return, distance below the 200-day average, RSI, recent analyst downgrades, forward P/E against its sector, gap to analyst targets, short interest and lukewarm ratings.</dd>
+        <dt><i class="dot i"></i>Inflection</dt><dd>Revenue growth speeding up quarter over quarter, analysts raising earnings estimates over the last 90 days, more estimate raises than cuts, margins expanding, strong expected growth next year, and the share price starting to outperform. This is the pattern Nvidia showed in spring 2023, before its run.</dd>
+      </dl>
+      <p><b>Quality on sale</b> requires quality of at least <span id="t-sale"></span>, and stocks are left out when estimates are being cut hard, revenue is shrinking, the company is burning cash or it is losing money — the usual value-trap signs.<br><b>Inflecting</b> requires inflection of at least <span id="t-inf"></span>.</p>
+      <p class="fine">Data comes from Yahoo Finance and can be late, missing or wrong, especially for European companies. This is a screen to find ideas worth researching, not investment advice.</p>
+    </div>
+  </details>
+</main>
+
+<dialog id="sheet" aria-labelledby="d-title">
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <div>
+        <h2 id="d-title"></h2>
+        <p id="d-sub" class="sub"></p>
+      </div>
+      <button class="ghost" id="d-close" aria-label="Close">Close</button>
+    </div>
+    <div id="d-body"></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
